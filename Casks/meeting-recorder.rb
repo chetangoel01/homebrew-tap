@@ -1,6 +1,6 @@
 cask "meeting-recorder" do
-  version "0.6.1"
-  sha256 "364a8f8077f70703f42417847a37af9bcd9d286b1f1574327b2dd8684f9a63c0"
+  version "0.7.0"
+  sha256 "b1f220eb86f5ecfb3b126fdf58463013ed99e39acad962bb718c9565b42ebde6"
 
   url "https://github.com/chetangoel01/meeting-recorder/releases/download/v#{version}/MeetingRecorder-#{version}.dmg"
   name "Meeting Recorder"
