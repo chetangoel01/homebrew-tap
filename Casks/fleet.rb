@@ -2,8 +2,8 @@
 # frozen_string_literal: true
 
 cask "fleet" do
-  version "0.4.4"
-  sha256 "cb75df4558b432b324e7ad17ef214fe800626c12c70bd411477baa66f7d69781"
+  version "0.4.5"
+  sha256 "e511246db0c8835508bd7732e43c14ad201fd3f651ec0cf66b56c2b95c0f2a43"
 
   url "https://github.com/chetangoel01/fleet/releases/download/v#{version}/Fleet-#{version}.dmg"
   name "Fleet"
