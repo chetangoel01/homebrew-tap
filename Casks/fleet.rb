@@ -2,8 +2,8 @@
 # frozen_string_literal: true
 
 cask "fleet" do
-  version "0.4.6"
-  sha256 "7da983a05b14465c370827c0c8ba2a95d352e487fe0a712bd35fc2c3d0ce15d6"
+  version "0.4.7"
+  sha256 "69ba518ce4c22f995dd25a3f83a1f7a919e261b768f5f3cae1911345467837c0"
 
   url "https://github.com/chetangoel01/fleet/releases/download/v#{version}/Fleet-#{version}.dmg"
   name "Fleet"
@@ -50,7 +50,17 @@ cask "fleet" do
   uninstall quit:   "com.chetangoel.fleet",
             signal: ["INT", "com.chetangoel.fleetd"]
 
-  zap trash: "~/Library/Logs/fleetd.log"
+  # Everything Fleet keeps for the user: the helper's key and keep-awake hold, the app's settings, caches and
+  # Terminal scripts, and the log (until 2026-12-23 the log alone, so the key stayed behind). Cooler has its own
+  # uninstaller (cooler/README.md).
+  zap trash: [
+    "~/Library/Application Support/Fleet",
+    "~/Library/Caches/com.chetangoel.fleet",
+    "~/Library/HTTPStorages/com.chetangoel.fleet",
+    "~/Library/Logs/fleetd.log",
+    "~/Library/Preferences/com.chetangoel.fleet.plist",
+    "~/Library/Saved Application State/com.chetangoel.fleet.savedState",
+  ]
 
   caveats <<~EOS
     After the first install on a Mac, start the helper (logging out and in does the same):
